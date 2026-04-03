@@ -1,0 +1,1 @@
+# aku-manusia-jar
