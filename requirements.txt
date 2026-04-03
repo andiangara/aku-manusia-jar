@@ -1,0 +1,28 @@
+import discord
+from discord.ext import commands
+
+TOKEN_BOT_RESMI = 'MTQ4OTIyMTY1MjU0MDY5MDQ1Mg.GvhRIa.rClS8NyUiwXxqVpAEfVDwtHDway6G2p-1aKcrA'
+ID_CHANNEL_RAHASIA = 1489489222514512004 # Sama dengan di atas
+ID_CHANNEL_PUBLIK = 1487637968565829797  # Channel Grup Anda
+
+intents = discord.Intents.default()
+intents.message_content = True
+bot = commands.Bot(command_prefix="/", intents=intents)
+
+@bot.event
+async def on_message(message):
+    # Hanya respon jika pesan datang dari Self-bot di Channel Rahasia
+    if message.channel.id == ID_CHANNEL_RAHASIA and not message.author.bot:
+        channel_publik = bot.get_channel(ID_CHANNEL_PUBLIK)
+        
+        # Buat tampilan Embed agar terlihat profesional
+        embed = discord.Embed(
+            title="🔍 Growtopia Market Finder",
+            description=message.content,
+            color=discord.Color.blue()
+        )
+        embed.set_footer(text="Sistem Otomatis v1.0")
+        
+        await channel_publik.send(embed=embed)
+
+bot.run(TOKEN_BOT_RESMI)
